@@ -172,8 +172,8 @@ export function initHero(canvas) {
   let frame = 0;
   s.onResize = (w, h) => {
     const wide = w > 820;
-    const halfW = Math.tan(20*Math.PI/180)*10*(w/h); root.position.x = wide ? halfW*0.52 : 0; root.position.y = wide ? 0 : h > 0 ? 1.7 : 0;
-    root.scale.setScalar(wide ? Math.min(0.85, w / 1900 + 0.1) : 0.52);
+    const halfW = Math.tan(20*Math.PI/180)*10*(w/h); root.position.x = wide ? halfW*0.52 : 0; root.position.y = 0;
+    root.scale.setScalar(wide ? Math.min(0.85, w / 1900 + 0.1) : Math.min(0.62, h / w * 0.34));
   };
   s.onResize(s.w, s.h);
   s.tick = (t) => {
@@ -295,4 +295,4 @@ export function initCta(canvas) {
     });
     p.needsUpdate = true;
   };
-    }
+}
