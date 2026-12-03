@@ -42,7 +42,7 @@ export function initAnimations() {
   gsap.from('.mega.small', { opacity: 0, y: 60, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.cta-final', start: 'top 60%', once: true } });
 
   /* dashboard enter */
-  gsap.from('.dash', { rotateX: 10, y: 80, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.dash', start: 'top 90%', once: true } });
+  gsap.from('.dash', { rotateX: 10, y: 80, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.dash', start: 'top 90%', once: true } });
   gsap.from('.kpi', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8, scrollTrigger: { trigger: '.kpis', start: 'top 88%', once: true } });
 
   /* predictive line draw */
