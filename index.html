@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA — Money Moves. Intelligence Leads.</title>
+<meta name="description" content="NEXORA is a fictional intelligent financial platform: real-time analytics, spending intelligence and predictive insight in one place.">
+<meta name="theme-color" content="#080B12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080B12'/%3E%3Cpath d='M8 24V8l16 16V8' fill='none' stroke='%23C6FF55' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="NEXORA home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M7 25V7l18 18V7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg><span>NEXORA</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#platform">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#insights">Insights</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="link-btn" href="#signin" data-open-modal="signin">Sign In</a>
+    <a class="btn btn-lime magnetic" href="#cta"><span>Get Started</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#insights">Insights</a><a href="#pricing">Pricing</a>
+  <a href="#signin" data-open-modal="signin">Sign In</a>
+  <a class="btn btn-lime" href="#cta"><span>Get Started</span></a>
+</div>
+
+<main id="main">
+<!-- 02 HERO -->
+<section class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow mono"><span class="pulse"></span>Intelligent financial technology</p>
+    <h1 class="mega" aria-label="Your Money. Understood.">
+      <span class="line"><span class="split">Your Money.</span></span>
+      <span class="line accent"><span class="split">Understood.</span></span>
+    </h1>
+    <p class="lead">Take control of your financial world with intelligent insights, real-time analytics, and a smarter way to manage every move.</p>
+    <div class="cta-row">
+      <a class="btn btn-lime magnetic" href="#platform"><span>Explore Platform</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <button class="btn btn-ghost magnetic" data-open-modal="overview"><span class="play" aria-hidden="true"></span><span>Watch Overview</span></button>
+    </div>
+    <p class="tagline mono">Money Moves. Intelligence Leads.</p>
+  </div>
+  <div class="hero-meta mono" aria-hidden="true">
+    <span>SCROLL</span><i></i>
+  </div>
+</section>
+
+<!-- 03 DASHBOARD -->
+<section class="section dash-section" id="platform">
+  <div class="section-head">
+    <p class="eyebrow mono">01 / Platform</p>
+    <h2 class="h2 reveal">Every move,<br><em>in one view.</em></h2>
+    <p class="muted reveal">A live preview of the NEXORA workspace. Switch the range and every number, chart and transaction recalculates. All data is fictional.</p>
+  </div>
+  <div class="dash glass reveal" id="dash">
+    <div class="dash-top">
+      <div class="dash-title"><span class="dot"></span><strong>Overview</strong><span class="mono muted">Acct ·· 4471</span></div>
+      <div class="seg" role="tablist" aria-label="Time range" id="rangeSeg">
+        <button role="tab" aria-selected="false" data-range="7">7 Days</button>
+        <button role="tab" aria-selected="true" data-range="30">30 Days</button>
+        <button role="tab" aria-selected="false" data-range="90">90 Days</button>
+        <i class="seg-thumb"></i>
+      </div>
+    </div>
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-l mono">Total Balance</span><strong class="kpi-v" id="kBalance">$0</strong><span class="kpi-d" id="dBalance"></span></div>
+      <div class="kpi"><span class="kpi-l mono">Monthly Revenue</span><strong class="kpi-v" id="kRevenue">$0</strong><span class="kpi-d" id="dRevenue"></span></div>
+      <div class="kpi"><span class="kpi-l mono">Expenses</span><strong class="kpi-v" id="kExpenses">$0</strong><span class="kpi-d" id="dExpenses"></span></div>
+      <div class="kpi"><span class="kpi-l mono">Net Growth</span><strong class="kpi-v lime" id="kGrowth">0%</strong><span class="kpi-d" id="dGrowth"></span></div>
+    </div>
+    <div class="dash-body">
+      <div class="panel chart-panel">
+        <div class="panel-h"><span>Financial performance</span><span class="legend mono"><i class="lg lime"></i>Revenue <i class="lg blue"></i>Expenses</span></div>
+        <div class="chart-wrap"><canvas id="perfChart" role="img" aria-label="Revenue and expenses over the selected range"></canvas></div>
+      </div>
+      <div class="panel cat-panel">
+        <div class="panel-h"><span>Spending categories</span></div>
+        <div class="cat-wrap"><canvas id="catChart" role="img" aria-label="Spending by category"></canvas><div class="cat-center"><span class="mono muted">Spent</span><strong id="catTotal">$0</strong></div></div>
+        <ul class="cat-list" id="catList"></ul>
+      </div>
+      <div class="panel tx-panel">
+        <div class="panel-h"><span>Transaction activity</span><span class="mono muted" id="txCount"></span></div>
+        <ul class="tx" id="txList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 INTELLIGENCE -->
+<section class="section" id="solutions">
+  <div class="section-head">
+    <p class="eyebrow mono">02 / Solutions</p>
+    <h2 class="h2 reveal">See Beyond <em>Numbers.</em></h2>
+  </div>
+  <div class="modules">
+    <article class="module m-insight reveal" tabindex="0">
+      <span class="mono idx">M—01</span>
+      <h3>Intelligent Insights</h3>
+      <p>Analyze financial behavior and identify opportunities.</p>
+      <div class="viz viz-insight" aria-hidden="true">
+        <div class="orbit"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="tip t1">Subscriptions overlap<br><b>Save $38/mo</b></div>
+        <div class="tip t2">Dining up 14%<br><b>Set a limit</b></div>
+        <div class="tip t3">Idle cash $4,200<br><b>Move to savings</b></div>
+      </div>
+    </article>
+    <article class="module m-monitor reveal" tabindex="0">
+      <span class="mono idx">M—02</span>
+      <h3>Real-Time Monitoring</h3>
+      <p>Monitor transactions and financial performance.</p>
+      <div class="viz viz-monitor" aria-hidden="true">
+        <div class="scan"></div>
+        <ul class="feed" id="liveFeed"></ul>
+      </div>
+    </article>
+    <article class="module m-predict reveal" tabindex="0">
+      <span class="mono idx">M—03</span>
+      <h3>Predictive Analytics</h3>
+      <p>Understand financial trends through intelligent data visualization.</p>
+      <div class="viz viz-predict" aria-hidden="true">
+        <svg viewBox="0 0 300 140" preserveAspectRatio="none">
+          <path class="p-hist" d="M0 110 C30 100 50 120 80 90 S130 70 150 75"/>
+          <path class="p-fore" d="M150 75 C180 60 210 55 240 35 S280 20 300 12"/>
+          <path class="p-band" d="M150 75 C180 66 210 68 240 56 S280 52 300 50 L300 -6 C280 0 270 8 240 14 S180 52 150 75Z"/>
+          <circle class="p-dot" cx="150" cy="75" r="4"/>
+        </svg>
+        <div class="p-label mono">Forecast · +12.4% in 90d</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 05 3D SHOWCASE -->
+<section class="section showcase" id="insights">
+  <canvas id="ecoCanvas" aria-hidden="true"></canvas>
+  <div class="showcase-inner">
+    <p class="eyebrow mono">03 / Ecosystem</p>
+    <h2 class="h2 reveal">A financial ecosystem,<br><em>in orbit.</em></h2>
+    <p class="muted reveal">Accounts, cards, budgets and forecasts connected as one living system. Move your cursor, scroll, and the structure answers.</p>
+    <div class="stack3d" id="stack3d" aria-hidden="true">
+      <div class="layer l1"><span class="mono">Accounts</span><b>$128,430</b></div>
+      <div class="layer l2"><span class="mono">Budgets</span><b>82% on track</b></div>
+      <div class="layer l3"><span class="mono">Forecast</span><b>+12.4%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="section-head">
+    <p class="eyebrow mono">04 / Process</p>
+    <h2 class="h2 reveal">Three steps to <em>clarity.</em></h2>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-line"><i id="tlFill"></i></div>
+    <ol>
+      <li class="step"><span class="num mono">01</span><div><h3>Connect</h3><p>Connect your financial accounts.</p></div></li>
+      <li class="step"><span class="num mono">02</span><div><h3>Understand</h3><p>Let NEXORA organize and analyze your financial activity.</p></div></li>
+      <li class="step"><span class="num mono">03</span><div><h3>Optimize</h3><p>Use actionable insights to improve financial decisions.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 07 SECURITY -->
+<section class="section security" id="security">
+  <div class="sec-grid">
+    <div>
+      <p class="eyebrow mono">05 / Security</p>
+      <h2 class="h2 reveal">Your Data.<br><em>Your Control.</em></h2>
+      <ul class="sec-list">
+        <li><button class="sec-item" aria-expanded="true"><span class="mono">A</span>Secure architecture</button><p>Isolated services and encrypted storage are the design baseline for every account.</p></li>
+        <li><button class="sec-item" aria-expanded="false"><span class="mono">B</span>Privacy-first approach</button><p>You decide what is connected, what is shared and what is deleted. Nothing is sold.</p></li>
+        <li><button class="sec-item" aria-expanded="false"><span class="mono">C</span>Transaction monitoring</button><p>Unusual activity is flagged as it happens, so you can review it straight away.</p></li>
+        <li><button class="sec-item" aria-expanded="false"><span class="mono">D</span>Data protection</button><p>Granular permissions and clear export and deletion controls keep your data yours.</p></li>
+      </ul>
+      <p class="fine mono">NEXORA is a fictional concept. No real-world security certifications are claimed.</p>
+    </div>
+    <div class="shield-wrap"><canvas id="shieldCanvas" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+
+<!-- 08 PRICING -->
+<section class="section" id="pricing">
+  <div class="section-head center">
+    <p class="eyebrow mono">06 / Pricing</p>
+    <h2 class="h2 reveal">Simple plans.<br><em>Clear value.</em></h2>
+    <div class="bill">
+      <span id="lblMonthly" class="on">Monthly</span>
+      <button class="switch" id="billSwitch" role="switch" aria-checked="false" aria-label="Bill yearly"><i></i></button>
+      <span id="lblYearly">Yearly <em class="save mono">Save 20%</em></span>
+    </div>
+  </div>
+  <div class="plans">
+    <article class="plan reveal">
+      <h3 class="mono">STARTER</h3>
+      <p class="price"><b data-price="0">Free</b></p>
+      <p class="per mono">&nbsp;</p>
+      <ul><li>Essential financial overview</li><li>Basic analytics</li><li>Transaction tracking</li></ul>
+      <a class="btn btn-ghost magnetic" href="#cta" data-plan="Starter"><span>Choose Starter</span></a>
+    </article>
+    <article class="plan featured reveal">
+      <span class="badge mono">Most chosen</span>
+      <h3 class="mono">PRO</h3>
+      <p class="price"><b>$</b><b class="amt" data-price="19">19</b></p>
+      <p class="per mono" data-per>per month</p>
+      <ul><li>Advanced analytics</li><li>Smart insights</li><li>Custom reports</li></ul>
+      <a class="btn btn-lime magnetic" href="#cta" data-plan="Pro"><span>Choose Pro</span></a>
+    </article>
+    <article class="plan reveal">
+      <h3 class="mono">BUSINESS</h3>
+      <p class="price"><b>$</b><b class="amt" data-price="49">49</b></p>
+      <p class="per mono" data-per>per month</p>
+      <ul><li>Business financial dashboard</li><li>Advanced reporting</li><li>Team analytics</li></ul>
+      <a class="btn btn-ghost magnetic" href="#cta" data-plan="Business"><span>Choose Business</span></a>
+    </article>
+  </div>
+  <p class="fine center mono">All pricing is fictional demonstration content.</p>
+</section>
+
+<!-- 09 TESTIMONIALS -->
+<section class="section testi" id="testimonials">
+  <div class="section-head"><p class="eyebrow mono">07 / Voices</p></div>
+  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Testimonials">
+    <div class="slides" aria-live="polite">
+      <figure class="slide active"><blockquote>“I stopped guessing where my money went. NEXORA showed me three habits to fix in the first week.”</blockquote><figcaption><span class="av">AM</span><div><b>Amara Okafor</b><span class="muted">Freelance designer, Lagos</span></div></figcaption></figure>
+      <figure class="slide"><blockquote>“Our team now reviews cash flow on a single screen. Monthly close went from days to an afternoon.”</blockquote><figcaption><span class="av">LH</span><div><b>Lukas Hartmann</b><span class="muted">Finance lead, Berlin</span></div></figcaption></figure>
+      <figure class="slide"><blockquote>“The forecast view changed how I plan. I see next quarter before it arrives.”</blockquote><figcaption><span class="av">SR</span><div><b>Sofia Ribeiro</b><span class="muted">Founder, São Paulo</span></div></figcaption></figure>
+    </div>
+    <div class="slider-ctl">
+      <button id="prevT" aria-label="Previous testimonial">←</button>
+      <div class="dots" id="dotsT"></div>
+      <button id="nextT" aria-label="Next testimonial">→</button>
+    </div>
+    <p class="fine mono">Fictional testimonials for a fictional product.</p>
+  </div>
+</section>
+
+<!-- 10 FINAL CTA -->
+<section class="cta-final" id="cta">
+  <canvas id="ctaCanvas" aria-hidden="true"></canvas>
+  <div class="cta-inner">
+    <h2 class="mega small">Make Every Financial<br><em>Decision Count.</em></h2>
+    <a class="btn btn-lime btn-xl magnetic" href="#signin" data-open-modal="signin"><span>Start Your Journey</span></a>
+  </div>
+</section>
+</main>
+
+<!-- 11 FOOTER -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M7 25V7l18 18V7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg><span>NEXORA</span></a>
+      <p class="muted">Money Moves. Intelligence Leads.</p>
+      <form class="news" id="newsForm" novalidate>
+        <label for="newsEmail" class="mono">Newsletter</label>
+        <div class="news-row"><input id="newsEmail" type="email" placeholder="you@company.com" autocomplete="email" aria-describedby="newsMsg" required><button class="btn btn-lime" type="submit"><span>Subscribe</span></button></div>
+        <p id="newsMsg" class="news-msg mono" role="status"></p>
+      </form>
+    </div>
+    <nav aria-label="Platform"><h4 class="mono">Platform</h4><a href="#platform">Dashboard</a><a href="#insights">Ecosystem</a><a href="#how">How it works</a><a href="#security">Security</a></nav>
+    <nav aria-label="Solutions"><h4 class="mono">Solutions</h4><a href="#solutions">Insights</a><a href="#solutions">Monitoring</a><a href="#solutions">Predictive</a><a href="#pricing">Pricing</a></nav>
+    <nav aria-label="Resources"><h4 class="mono">Resources</h4><a href="#testimonials">Stories</a><a href="#platform">Live preview</a><a href="#cta">Get started</a></nav>
+    <nav aria-label="Legal"><h4 class="mono">Legal</h4><a href="#" data-open-modal="legal">Privacy</a><a href="#" data-open-modal="legal">Terms</a><a href="#" data-open-modal="legal">Cookies</a></nav>
+  </div>
+  <div class="foot-bottom mono">
+    <span>© 2026 NEXORA. A fictional concept.</span>
+    <span class="social"><a href="https://x.com" rel="noopener" target="_blank">X</a><a href="https://linkedin.com" rel="noopener" target="_blank">LinkedIn</a><a href="https://instagram.com" rel="noopener" target="_blank">Instagram</a><a href="https://github.com" rel="noopener" target="_blank">GitHub</a></span>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-back" data-close></div>
+  <div class="modal-box glass">
+    <button class="modal-x" data-close aria-label="Close dialog">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
